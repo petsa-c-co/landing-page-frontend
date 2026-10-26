@@ -496,7 +496,7 @@ export const ApplicationForm = () => {
         <div className="mt-4 rounded-lg bg-red-50 ring-1 ring-red-100 p-4">
           <p className="text-red-700 text-sm">
             {gestionCaida
-              ? "No pudimos enviar tu postulación. Intentá de nuevo en unos minutos!."
+              ? "No pudimos enviar tu postulación. Intentá de nuevo en unos minutos."
               : status === 413
                 ? "El CV no puede pesar más de 5 MB."
                 : yaUbicado

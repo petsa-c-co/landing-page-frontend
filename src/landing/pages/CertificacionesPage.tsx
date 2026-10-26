@@ -14,7 +14,9 @@ export const CertificacionesPage = () => {
     refetch,
   } = useCertifications();
 
-  // La destacada (hoy ISO 39001) va en la banda de abajo; el resto, en la grilla.
+  // La que esté marcada como destacada va en la banda de abajo; el resto, en la
+  // grilla. Hoy no hay ninguna destacada, así que la banda no se dibuja y las
+  // tres normas vigentes caen todas en la grilla.
   const featured = certifications?.filter((c) => c.isFeatured) ?? [];
   const regular = certifications?.filter((c) => !c.isFeatured) ?? [];
 

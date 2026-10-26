@@ -6,7 +6,9 @@ export interface Certification {
   // Categoría corta, ej: "Calidad", "Medio Ambiente".
   subtitle: string
   description: string
-  // La destacada se muestra en la banda aparte (hoy: ISO 39001).
+  // La destacada se muestra en la banda aparte, separada de la grilla. Hoy no
+  // hay ninguna marcada: las tres normas vigentes (9001, 14001 y 45001) van
+  // todas en la grilla.
   isFeatured: boolean
   logoImage: string | null
   // URL absoluta del certificado en PDF (público), o null si no se cargó.
