@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { MapPin, Phone, Mail } from "lucide-react";
+import { MapPin, Phone, Mail, type LucideIcon } from "lucide-react";
 import { PageHero } from "../components/PageHero";
 import { SITE_IMAGE_SLOTS } from "@/site-settings/interfaces/site-images.interface"
 import { Button } from "@/components/ui/button";
@@ -16,9 +16,24 @@ import {
 import { sendContactMessageAction } from "@/contact/actions/send-contact-message";
 import { getApiErrorMessage } from "@/api/petrogasApi";
 
-const CONTACT_INFO = [
+// El tipo va escrito y no inferido: sin él, `href` solo existe en una de las
+// tres fichas y TypeScript no deja desestructurarlo de la unión.
+interface ContactItem {
+  icon: LucideIcon;
+  label: string;
+  value: string;
+  href?: string;
+}
+
+const CONTACT_INFO: ContactItem[] = [
   { icon: MapPin, label: "Dirección", value: SITE_INFO.address },
-  { icon: Phone, label: "Teléfonos", value: SITE_INFO.phones },
+  // Singular: desde que hay un solo número, "Teléfonos" se leía como un error.
+  {
+    icon: Phone,
+    label: "Teléfono",
+    value: SITE_INFO.phone,
+    href: `tel:${SITE_INFO.phoneE164}`,
+  },
   { icon: Mail, label: "Email", value: SITE_INFO.email },
 ];
 
@@ -56,7 +71,7 @@ export const ContactoPage = () => {
               Contactate con nosotros
             </h2>
             <div className="space-y-6">
-              {CONTACT_INFO.map(({ icon: Icon, label, value }) => (
+              {CONTACT_INFO.map(({ icon: Icon, label, value, href }) => (
                 <div key={label} className="flex gap-4">
                   <div className="w-11 h-11 shrink-0 rounded-lg bg-navy-50 flex items-center justify-center">
                     <Icon className="w-5 h-5 text-sky-500" />
@@ -65,7 +80,15 @@ export const ContactoPage = () => {
                     <p className="font-heading uppercase text-navy-800 text-sm tracking-wide">
                       {label}
                     </p>
-                    <p className="text-gray-600">{value}</p>
+                    <p className="text-gray-600">
+                      {href ? (
+                        <a href={href} className="hover:text-sky-500">
+                          {value}
+                        </a>
+                      ) : (
+                        value
+                      )}
+                    </p>
                   </div>
                 </div>
               ))}

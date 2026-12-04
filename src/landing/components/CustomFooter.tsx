@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { Linkedin } from "lucide-react";
 import { SITE_INFO } from "@/constants/site";
 import { revisionMostrada } from "@/site-settings/utils/revision";
 import { useServices } from "@/services/hooks/useServices";
@@ -33,9 +34,33 @@ export const CustomFooter = () => {
           </h4>
           <ul className="space-y-2 text-sm text-navy-300">
             <li>{SITE_INFO.address}</li>
-            <li>{SITE_INFO.phones}</li>
+            <li>
+              {/* Enlazado y no texto plano: la mayoría entra desde el celular
+                  y hasta ahora había que copiar el número a mano. Lo que se ve
+                  lleva guion; lo que se marca va en E.164. */}
+              <a
+                href={`tel:${SITE_INFO.phoneE164}`}
+                className="hover:text-sky-400"
+              >
+                {SITE_INFO.phone}
+              </a>
+            </li>
             <li>{SITE_INFO.email}</li>
           </ul>
+          {/* Primer enlace a una red social del sitio público. Va con ícono Y
+              texto: así se entiende sin depender del dibujo y un lector de
+              pantalla lo anuncia bien sin necesidad de aria-label. Si alguna
+              vez hay una segunda red, esto se convierte en un bloque aparte;
+              con una sola, un subtítulo "Seguinos" es andamiaje vacío. */}
+          <a
+            href={SITE_INFO.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-2 text-sm text-navy-300 hover:text-sky-400"
+          >
+            <Linkedin className="w-4 h-4 shrink-0" aria-hidden="true" />
+            Seguinos en LinkedIn
+          </a>
         </div>
         <div>
           <h4 className="font-heading uppercase text-sm tracking-wide text-white mb-4">

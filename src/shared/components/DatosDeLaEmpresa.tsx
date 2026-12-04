@@ -1,3 +1,5 @@
+import { SITE_INFO } from "@/constants/site";
+
 // Datos estructurados: la ficha de la empresa en el formato que Google entiende
 // sin tener que adivinarlo leyendo el texto de la página. Es lo que habilita que
 // aparezcan la dirección, el teléfono y el mapa en el panel lateral del buscador
@@ -21,7 +23,13 @@ const FICHA = {
     addressRegion: "Neuquén",
     addressCountry: "AR",
   },
-  telephone: ["+542995573812", "+542994960901"],
+  // Sale de la constante y no escrito a mano: es el mismo número que muestra
+  // el pie, y así no puede quedar uno viejo acá cuando se cambie allá.
+  telephone: [SITE_INFO.phoneE164],
+  // sameAs es la forma prevista por schema.org para decir "este perfil es de
+  // esta empresa". Sin esto, Google no tiene cómo saber que la página de
+  // LinkedIn y el sitio son lo mismo.
+  sameAs: [SITE_INFO.linkedinUrl],
   foundingDate: "1992-12",
   areaServed: "Cuenca Neuquina",
   // Las ISO no tienen un campo propio en schema.org, así que van como
