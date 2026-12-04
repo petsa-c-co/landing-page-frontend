@@ -36,8 +36,17 @@ export const PRIVACIDAD_REVISION = {
 export const SITE_INFO = {
   name: "Petrogas S.A.",
   address: "Chubut 850, Cutral-Có, Neuquén",
-  phones: "299-5573812 / 299-4960901",
+  // Dos campos para un solo número, a propósito: `phone` es lo que lee una
+  // persona —con guion, como el resto del sitio— y `phoneE164` es lo que se
+  // marca al tocarlo. Derivar uno del otro con un replace se lee peor que
+  // escribir el número dos veces, y se rompe el día que cambie el formato.
+  phone: "299-4963716",
+  phoneE164: "+542994963716",
   email: "petrogas@petrogassa.com",
+  // Único lugar donde vive la URL del perfil. También la usa el dato
+  // estructurado (ver DatosDeLaEmpresa): si la empresa renombra la página de
+  // LinkedIn, se cambia acá y nada más.
+  linkedinUrl: "https://www.linkedin.com/company/petrogas-s-a-/",
   // Coordenadas exactas de Chubut 850 en vez del nombre de la ciudad: con
   // "Cutral-Có" a secas el mapa salía alejado y el pin caía en cualquier lado.
   // `z=17` deja la cuadra a la vista y `hl=es` fuerza los rótulos en español.
