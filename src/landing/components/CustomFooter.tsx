@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { Linkedin } from "lucide-react";
 import { SITE_INFO } from "@/constants/site";
 import { revisionMostrada } from "@/site-settings/utils/revision";
 import { useServices } from "@/services/hooks/useServices";
@@ -47,19 +46,36 @@ export const CustomFooter = () => {
             </li>
             <li>{SITE_INFO.email}</li>
           </ul>
-          {/* Primer enlace a una red social del sitio público. Va con ícono Y
-              texto: así se entiende sin depender del dibujo y un lector de
-              pantalla lo anuncia bien sin necesidad de aria-label. Si alguna
-              vez hay una segunda red, esto se convierte en un bloque aparte;
-              con una sola, un subtítulo "Seguinos" es andamiaje vacío. */}
+          {/* Primer enlace a una red social del sitio público, en placa
+              redonda y sin texto: así queda lugar para sumar otras redes al
+              lado sin rehacer el bloque.
+
+              Sin texto a la vista, el nombre accesible lo tiene que dar el
+              `aria-label`, o un lector de pantalla anuncia "enlace" a secas.
+              El `title` es para el mouse: al pasar por arriba aclara adónde
+              lleva, que es lo que el texto hacía antes.
+
+              El dibujo NO es el de lucide (contorno) sino la marca oficial,
+              rellena, que es la que pide el manual de LinkedIn. Va inline y no
+              como componente aparte porque es el único ícono de marca del
+              sitio; si aparece una segunda red, esto se muda a su propio
+              archivo. */}
           <a
             href={SITE_INFO.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 text-sm text-navy-300 hover:text-sky-400"
+            aria-label="Seguinos en LinkedIn"
+            title="Seguinos en LinkedIn"
+            className="mt-5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy-800 text-white transition-colors hover:bg-sky-500"
           >
-            <Linkedin className="w-4 h-4 shrink-0" aria-hidden="true" />
-            Seguinos en LinkedIn
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+              className="h-[18px] w-[18px]"
+            >
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
+            </svg>
           </a>
         </div>
         <div>
